@@ -17,8 +17,8 @@ android {
         applicationId = "dev.hossain.syntaxhighlight"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 11
-        versionName = "1.10.0"
+        versionCode = 12
+        versionName = "1.11.0"
 
         // Read key or other properties from local.properties
         val localProperties =
