@@ -14,13 +14,13 @@ Code is sent in a single network request to the `/highlight/dual` endpoint, whic
 and a light theme. The client builds an `AnnotatedString` from those tokens and renders it with
 a monospace font — no grammar files or WebView needed on the device.
 
-**kotlin-textmate** (`io.github.ivan-magda:kotlin-textmate-compose:0.3.0`)  
+**kotlin-textmate** (`io.github.ivan-magda:kotlin-textmate-compose:0.3.1`)  
 Ports Microsoft's vscode-textmate engine to Kotlin/JVM. Loads `.tmLanguage.json` grammar files
 and VS Code JSON theme files from assets, then tokenizes code line-by-line using the Joni
 (Java Oniguruma) regex engine — entirely in-process, no WebView involved. Output is an
 `AnnotatedString` built directly from token scopes matched against theme rules.
 
-**compose-highlight** (`dev.hossain:compose-highlight:0.41.0`)  
+**compose-highlight** (`dev.hossain:compose-highlight:0.42.0`)  
 Runs [Highlight.js](https://highlightjs.org/) inside a single hidden WebView. Code is sent
 over a JS bridge, tokenized in JavaScript, the resulting HTML is parsed via a custom lightweight HTML parser, and CSS
 theme selectors are mapped to `SpanStyle`s to produce an `AnnotatedString`. All WebView
@@ -47,12 +47,12 @@ operations are suspend functions behind a `Mutex`.
 | **Single-theme helper** | None | `rememberHighlightedCode(code, grammar, theme)` | `rememberHighlightedCode(code, language, theme)` |
 | **Dual-theme helper** | `highlightDual(code, language, darkTheme, lightTheme)` (suspend) | None (manual: two `CodeHighlighter` calls) | `rememberHighlightedCodeBothThemes(code, language, lightTheme, darkTheme)` |
 | **Engine-only API** | `ShikiClient.highlightDual(...)` | `CodeHighlighter(grammar, theme).highlight(code)` | `HighlightEngine.highlight(code, language, theme)` / `highlightBothThemes(...)` |
-| **Line numbers** | Not built-in | Not built-in | `showLineNumbers = true` on `SyntaxHighlightedCode` |
+| **Line numbers** | Not built-in | Not built-in | `style = CodeBlockStyle(lineNumbers = LineNumberStyle.Default)` on `SyntaxHighlightedCode` |
 | **Shared engine** | `ShikiClient` (stateless HTTP) | No provider concept; one `Grammar` per use | `HighlightThemeProvider` shares one WebView across the subtree |
 | **Thread-safety** | Inherently safe (stateless HTTP) | `Grammar` is **not** thread-safe | `HighlightEngine` is safe via `Mutex` |
 | **Timing metrics exposed** | `requestDurationMs`, `annotationDurationMs` | `measureTimedValue` wraps `CodeHighlighter.highlight()` | `HighlightTimings` (`jsBridge`, `jsonUnescape`, `htmlParse`, `themeParse`, `total`) |
 | **Benchmarks published** | `buildAnnotatedString` only (AndroidX Microbenchmark; network RTT excluded) | Yes (AndroidX Microbenchmark, ms/snippet) | Yes (AndroidX Microbenchmark, ms/snippet) |
-| **Current version (this app)** | `sdk-1.0.5` | `0.3.0` ✓ latest | `0.41.0` ✓ latest |
+| **Current version (this app)** | `sdk-1.0.5` ✓ latest | `0.3.1` ✓ latest | `0.42.0` ✓ latest |
 
 ---
 
