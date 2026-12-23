@@ -15,54 +15,54 @@
 
 | Benchmark | Median (ms) | Allocations |
 |-----------|:-----------:|:-----------:|
-| `highlightPython_bothThemes` | 0.61 | 1,475 |
-| `highlightKotlin_bothThemes` | 0.72 | 1,209 |
-| `highlightJavaScript_bothThemes` | 0.82 | 1,859 |
-| `highlightKotlin_medium_bothThemes` | 1.34 | 3,479 |
-| `highlightJson_bothThemes` | 2.21 | 2,020 |
-| `highlightJavaScript_large_bothThemes` | 21.20 | 28,482 |
+| `highlightKotlin_bothThemes` | 3.70 | 885 |
+| `highlightPython_bothThemes` | 4.95 | 1,234 |
+| `highlightJson_bothThemes` | 5.90 | 1,751 |
+| `highlightJavaScript_bothThemes` | 6.14 | 1,522 |
+| `highlightKotlin_medium_bothThemes` | 12.14 | 3,201 |
+| `highlightJavaScript_large_bothThemes` | 84.46 | 28,352 |
 
 ## Shiki — AnnotatedString Building
 
 | Benchmark | Median (ms) | Allocations |
 |-----------|:-----------:|:-----------:|
-| `buildAnnotatedString_small_light` | 0.03 | 1,054 |
-| `buildAnnotatedString_small_dark` | 0.04 | 1,055 |
-| `buildAnnotatedString_large_light` | 0.53 | 16,253 |
-| `buildAnnotatedString_large_dark` | 0.54 | 16,252 |
+| `buildAnnotatedString_small_dark` | 0.05 | 1,055 |
+| `buildAnnotatedString_small_light` | 0.05 | 1,055 |
+| `buildAnnotatedString_large_dark` | 0.70 | 16,252 |
+| `buildAnnotatedString_large_light` | 0.73 | 16,253 |
 
 ## TextMate — Grammar & Theme Loading
 
 | Benchmark | Median (ms) | Allocations |
 |-----------|:-----------:|:-----------:|
-| `loadJsonGrammar` | 0.06 | 426 |
-| `loadKotlinGrammar` | 0.14 | 1,164 |
-| `loadDarkPlusTheme` | 0.23 | 5,914 |
-| `loadMonokaiTheme` | 0.28 | 6,641 |
-| `loadJavaScriptGrammar` | 0.84 | 6,973 |
-| `loadOneDarkProTheme` | 0.92 | 24,286 |
-| `loadPythonGrammar` | 0.95 | 8,232 |
+| `loadJsonGrammar` | 0.07 | 427 |
+| `loadKotlinGrammar` | 0.15 | 1,165 |
+| `loadDarkPlusTheme` | 0.27 | 5,917 |
+| `loadMonokaiTheme` | 0.39 | 6,644 |
+| `loadJavaScriptGrammar` | 0.92 | 6,975 |
+| `loadOneDarkProTheme` | 1.05 | 24,288 |
+| `loadPythonGrammar` | 1.06 | 8,234 |
 
 ## TextMate — Code Highlighting
 
 | Benchmark | Median (ms) | Allocations |
 |-----------|:-----------:|:-----------:|
-| `highlightKotlin_small` | 1.02 | 12,303 |
-| `highlightKotlin_lightTheme` | 1.04 | 12,303 |
-| `highlightJson_small` | 1.48 | 8,283 |
-| `highlightKotlin_oneDarkPro` | 1.72 | 12,321 |
-| `highlightPython_small` | 3.67 | 34,909 |
-| `highlightJavaScript_small` | 4.97 | 48,160 |
-| `highlightKotlin_medium` | 5.12 | 61,997 |
-| `highlightJavaScript_large` | 210.15 | 1,524,278 |
+| `highlightKotlin_small` | 1.18 | 12,303 |
+| `highlightKotlin_lightTheme` | 1.21 | 12,303 |
+| `highlightJson_small` | 1.61 | 8,283 |
+| `highlightKotlin_oneDarkPro` | 1.83 | 12,321 |
+| `highlightPython_small` | 4.45 | 34,909 |
+| `highlightKotlin_medium` | 5.89 | 61,998 |
+| `highlightJavaScript_small` | 6.75 | 48,160 |
+| `highlightJavaScript_large` | 260.61 | 1,524,278 |
 
 ## Cross-Library Comparison (Small Samples)
 
 | Library | Benchmark | Median (ms) |
 |---------|-----------|:-----------:|
-| Compose Highlight | `highlightJson_bothThemes` | 2.21 |
-| Shiki | `buildAnnotatedString_small_light` | 0.03 |
-| TextMate | `highlightJavaScript_small` | 4.97 |
+| Compose Highlight | `highlightJson_bothThemes` | 5.90 |
+| Shiki | `buildAnnotatedString_small_light` | 0.05 |
+| TextMate | `highlightJavaScript_small` | 6.75 |
 
 ---
 
